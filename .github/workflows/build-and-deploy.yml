@@ -17,6 +17,8 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Verify published 1.19 workspace exists
+        run: docker manifest inspect ghcr.io/dmptrluke/kasm-workspace-ubuntu-noble-desktop:1.19.0-rolling-weekly >/dev/null
       - name: Build # Have to run processing first so the list.json exists to be included in the the deploy
         run: |
           npm ci --prefix processing 
