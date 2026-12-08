@@ -8,35 +8,40 @@
     "cpu_allocation_method": "Inherit",
     "docker_registry": "https://ghcr.io/",
     "categories": [
-      "Desktop",
-      "Productivity",
-      "Development"
+        "Desktop",
+        "Productivity",
+        "Development"
     ],
     "require_gpu": false,
     "enabled": true,
     "image_type": "Container",
     "run_config": {
-      "hostname": "kasm"
+        "hostname": "kasm"
     },
-    "notes": "The Kasm Ubuntu Noble Workspace requires libseccomp => 2.5.3 to run.\n\nThis can be checked by running runc --version\n\nIf you still want to run Ubuntu Noble but do not have the minimum required libseccomp version, it can be run in an unsecure manner by adding: {\"security_opt\":[\"seccomp=unconfined\"]} to the Docker Run Config Override (JSON) setting above.\n\nNOTE: This will run the Workspace without the docker seccomp sandbox and will significantly reduce the amount of protection that Kasm Workspaces can provide.\n",
+    "notes": "Requires libseccomp 2.5.3 or newer. Check with runc --version; update the host if necessary rather than disabling the Docker seccomp sandbox. The 1.19 image size is an initial estimate based on the previous release; actual size varies with rolling builds.",
     "architecture": [
-      "amd64"
+        "amd64"
     ],
     "compatibility": [
-      {
-        "version": "1.16.x",
-        "image": "ghcr.io/dmptrluke/kasm-workspace-ubuntu-noble-desktop:1.16.1",
-        "uncompressed_size_mb": 5415
-      },
-      {
-        "version": "1.17.x",
-        "image": "ghcr.io/dmptrluke/kasm-workspace-ubuntu-noble-desktop:1.17.0",
-        "uncompressed_size_mb": 5415
-      },
-      {
-        "version": "1.18.x",
-        "image": "ghcr.io/dmptrluke/kasm-workspace-ubuntu-noble-desktop:1.18.0",
-        "uncompressed_size_mb": 5415
-      }
+        {
+            "version": "1.16.x",
+            "image": "ghcr.io/dmptrluke/kasm-workspace-ubuntu-noble-desktop:1.16.1",
+            "uncompressed_size_mb": 5415
+        },
+        {
+            "version": "1.17.x",
+            "image": "ghcr.io/dmptrluke/kasm-workspace-ubuntu-noble-desktop:1.17.0",
+            "uncompressed_size_mb": 5415
+        },
+        {
+            "version": "1.18.x",
+            "image": "ghcr.io/dmptrluke/kasm-workspace-ubuntu-noble-desktop:1.18.0",
+            "uncompressed_size_mb": 5415
+        },
+        {
+            "version": "1.19.x",
+            "image": "ghcr.io/dmptrluke/kasm-workspace-ubuntu-noble-desktop:1.19.0-rolling-weekly",
+            "uncompressed_size_mb": 5415
+        }
     ]
-  }
+}
